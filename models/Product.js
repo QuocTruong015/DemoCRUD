@@ -3,6 +3,7 @@ const mongoose = require("mongoose");
 
 const productSchema = new mongoose.Schema({
     name: String,
+    category: { type: mongoose.Schema.Types.ObjectId, ref: "Category" },
     price: Number,
     description: String
 });
