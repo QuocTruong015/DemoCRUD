@@ -8,6 +8,7 @@
 const express = require("express");
 const router = express.Router();
 const orderRepo = require("../repositories/order.repository");
+const authMiddleware = require('../middleware/auth.middleware');
 
 /**
  * @swagger
@@ -19,7 +20,7 @@ const orderRepo = require("../repositories/order.repository");
  *       200:
  *         description: Danh sách đơn hàng
  */
-router.get("/", async (req, res) => {
+router.get("/",authMiddleware, async (req, res) => {
   try {
     const orders = await orderRepo.getAllOrders();
     res.json(orders);

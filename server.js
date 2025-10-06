@@ -1,3 +1,5 @@
+require("dotenv").config();
+
 const express = require("express");
 const mongoose = require("mongoose");
 const userRoutes = require("./routes/UserRoutes");
@@ -10,6 +12,7 @@ const paymentRoutes = require("./routes/PaymentRoutes");
 const reviewRoutes = require("./routes/ReviewRoutes");
 const shippingRoutes = require("./routes/ShippingRoutes");
 const { swaggerUi, specs } = require("./swagger");
+const authRoutes = require("./routes/AuthRoutes");
 
 const app = express();
 
@@ -24,6 +27,7 @@ app.use("/carts", cartRoutes);
 app.use("/payments", paymentRoutes);
 app.use("/reviews", reviewRoutes);
 app.use("/shippings", shippingRoutes);
+app.use("/auth", authRoutes);
 
 // 1. Kết nối MongoDB
 mongoose.connect("mongodb://127.0.0.1:27017/ecommerce")

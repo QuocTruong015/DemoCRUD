@@ -1,6 +1,7 @@
 const express = require('express');
 const router = express.Router();
 const shippingRepo = require('../repositories/shipping.repository')
+const authMiddleware = require('../middleware/auth.middleware');
 
 /**
  * @swagger
@@ -133,7 +134,7 @@ router.get('/:id', async (req, res) => {
  *       201:
  *         description: Bản ghi vận chuyển đã được tạo
  */
-router.post('/', async (req, res) => {
+router.post('/', authMiddleware, async (req, res) => {
   const shipping = await shippingRepo.createShipping(req.body);
   res.status(201).json(shipping);
 });

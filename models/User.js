@@ -1,8 +1,23 @@
-const { name } = require("ejs");
 const mongoose = require("mongoose");
+const bcrypt = require("bcryptjs");
+
 const userSchema = new mongoose.Schema({
-    name: String,
-    email: String,
-    age: Number
+  name: { type: String, required: true },
+  email: { type: String, required: true, unique: true },
+  age: { type: Number },
+  password: { type: String, required: true },
 });
+
+// Mã hoá mật khẩu trước khi lưu
+userSchema.pre("save", async function (next) {
+  if (!this.isModified("password")) return next();
+  this.password = await bcrypt.hash(this.password, 10);
+  next();
+});
+
+// Hàm so sánh mật khẩu
+userSchema.methods.comparePassword = async function (password) {
+  return bcrypt.compare(password, this.password);
+};
+
 module.exports = mongoose.model("User", userSchema);
